@@ -8,7 +8,6 @@ OUTPUT_DIR = "docs"
 HTML_OUTPUT_FILE = os.path.join(OUTPUT_DIR, "index.html")
 CSV_OUTPUT_FILE = os.path.join(OUTPUT_DIR, "weekly_52w_high_results.csv")
 
-
 def load_stocks(filename=INPUT_FILE):
     if not os.path.exists(filename):
         filename = filename.lower()
@@ -34,14 +33,13 @@ def load_stocks(filename=INPUT_FILE):
             stocks.append(formatted)
     return stocks
 
-
 def get_tradingview_weekly_url(symbol):
+    base_url = "https://tradingview.com"
     if symbol.endswith(".BO"):
         clean = symbol.replace(".BO", "")
-        return f"https://tradingview.com{clean}&interval=1W"
+        return f"{base_url}?symbol=BSE%3A{clean}&interval=1W"
     clean = symbol.replace(".NS", "")
-    return f"https://tradingview.com{clean}&interval=1W"
-
+    return f"{base_url}?symbol=NSE%3A{clean}&interval=1W"
 
 def generate_html_report(df, update_time):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -106,7 +104,6 @@ def generate_html_report(df, update_time):
     with open(HTML_OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-
 def run_scanner():
     stocks = load_stocks(INPUT_FILE)
     selected_stocks = []
@@ -156,7 +153,6 @@ def run_scanner():
     ist = timezone(timedelta(hours=5, minutes=30))
     now_str = datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST")
     generate_html_report(result_df, now_str)
-
 
 if __name__ == "__main__":
     run_scanner()
