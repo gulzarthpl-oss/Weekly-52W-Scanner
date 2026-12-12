@@ -34,12 +34,13 @@ def load_stocks(filename=INPUT_FILE):
     return stocks
 
 def get_tradingview_weekly_url(symbol):
-    base_url = "https://tradingview.com"
+    domain = "https://tradingview.com"
+    path = "/chart/"
     if symbol.endswith(".BO"):
         clean = symbol.replace(".BO", "")
-        return f"{base_url}?symbol=BSE%3A{clean}&interval=1W"
+        return domain + path + "?symbol=BSE%3A" + clean + "&interval=1W"
     clean = symbol.replace(".NS", "")
-    return f"{base_url}?symbol=NSE%3A{clean}&interval=1W"
+    return domain + path + "?symbol=NSE%3A" + clean + "&interval=1W"
 
 def generate_html_report(df, update_time):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
